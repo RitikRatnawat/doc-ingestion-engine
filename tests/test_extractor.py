@@ -113,12 +113,12 @@ def test_relative_urls():
     page = PageExtracter().extract(html, "https://www.testexample.com")
     print(page)
 
-    assert (
-        "https://www.testexample.com/tests/path" in page.markdown
-    ), "Relative URLs should be replaced by Absolute URLs"
-    assert (
-        "https://www.testexample.com/tests/results" in page.markdown
-    ), "Relative URLs should be replaced by Absolute URLs"
+    assert "https://www.testexample.com/tests/path" in page.markdown, (
+        "Relative URLs should be replaced by Absolute URLs"
+    )
+    assert "https://www.testexample.com/tests/results" in page.markdown, (
+        "Relative URLs should be replaced by Absolute URLs"
+    )
 
 
 def test_images_cleaned_up():
@@ -139,12 +139,12 @@ def test_images_cleaned_up():
 
     assert "/path/to/image/1" not in page.markdown, "Images should be removed from the Main Content"
     assert "/path/to/image/2" not in page.markdown, "Images should be removed from the Main Content"
-    assert (
-        "Image showing a Developer" in page.markdown
-    ), "Text with the Images should not be removed from the Main Content"
-    assert (
-        "Image showing a Codebase" in page.markdown
-    ), "Text with the Images should not be removed from the Main Content"
+    assert "Image showing a Developer" in page.markdown, (
+        "Text with the Images should not be removed from the Main Content"
+    )
+    assert "Image showing a Codebase" in page.markdown, (
+        "Text with the Images should not be removed from the Main Content"
+    )
 
 
 def test_tables_handled():
