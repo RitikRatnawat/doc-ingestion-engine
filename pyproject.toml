@@ -35,6 +35,7 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
+mypy_path = ["src"]
 strict = true
 plugins = ["pydantic.mypy"]
 
