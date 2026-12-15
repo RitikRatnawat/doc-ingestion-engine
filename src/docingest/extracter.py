@@ -159,6 +159,6 @@ class PageExtracter:
         )
         markdown = re.sub(r"\n{3,}", "\n\n", markdown).strip()
         markdown = re.sub(r"¶", "", markdown).strip()
-        logger.debug("Markdown conversion completed.")
+        logger.info(f"Markdown conversion completed for URL ({base_url})")
 
         return Page(title=title, url=base_url, markdown=markdown)
