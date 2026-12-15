@@ -6,12 +6,10 @@ import logging
 
 
 class Logger:
-    _instance = None
+    _instance: Logger | None = None
 
     @staticmethod
-    def get_instance(
-        name: str = "docingest", level: int = logging.DEBUG, logging_file: str = "app.log"
-    ) -> logging.Logger:
+    def get_instance(name: str = "docingest", level: int = logging.DEBUG, logging_file: str = "app.log") -> Logger:
         """Static Method to get logger instance
 
         Args:
@@ -44,7 +42,7 @@ class Logger:
             formatter = logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 
             # Create a file handler
-            file_handler = logging.FileHandler(logging_file)
+            file_handler = logging.FileHandler(logging_file, encoding="utf-8")
             file_handler.setFormatter(formatter)
 
             # Create a console handler
